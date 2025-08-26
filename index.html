@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Dojo do Corte: Edição Lendária</title>
+    <link rel="stylesheet" href="/assets/style/style.css">
+</head>
+<body>
+
+    <div id="game-wrapper">
+        <!-- Tela Inicial -->
+        <div id="home-screen" class="screen">
+             <div id="title-container">
+                <div id="title-panel"></div>
+                <h1 id="game-title">Dojo do Corte</h1>
+            </div>
+            <div id="dojo-name" title="Clique para gerar um novo nome">Dojo do Vento Veloz</div>
+            <div id="player-profile">
+                <div id="player-level">Nível 1</div>
+                <div id="xp-bar-container"><div id="xp-bar"></div></div>
+                <div id="player-coins">🪙 0</div>
+            </div>
+            <div class="home-buttons">
+                <button id="play-button" class="btn"><span class="btn-icon">▶️</span>Jogar</button>
+                <button id="shop-button" class="btn btn-secondary"><span class="btn-icon">🛍️</span>Loja</button>
+                <button id="missions-button" class="btn btn-secondary"><span class="btn-icon">📜</span>Missões</button>
+                <button id="sensei-tip-button" class="btn btn-gemini"><span class="btn-icon">✨</span>Dica do Sensei</button>
+            </div>
+        </div>
+
+        <!-- Tela do Jogo -->
+        <div id="game-screen" class="screen hidden">
+            <div id="game-header">
+                <div>Pontos: <span id="score">0</span></div>
+                <div id="level-goal"></div>
+            </div>
+            <div id="game-area">
+                <canvas id="game-canvas"></canvas>
+                <div id="boss-hp-bar-container"><div id="boss-hp-bar"></div></div>
+            </div>
+        </div>
+        
+        <!-- Tela de Seleção de Nível -->
+        <div id="level-select-screen" class="screen content-screen hidden">
+            <h2>Escolha a Fase</h2>
+            <div id="level-grid" class="grid"></div>
+            <button id="level-select-back-button" class="btn btn-secondary">Voltar</button>
+        </div>
+        
+        <!-- Tela da Loja -->
+        <div id="shop-screen" class="screen content-screen hidden">
+            <h2>Loja do Dojo</h2>
+            <div id="shop-grid" class="grid"></div>
+            <button id="shop-back-button" class="btn btn-secondary">Voltar</button>
+        </div>
+        
+        <!-- Modal de Missões -->
+        <div id="missions-modal" class="screen modal hidden">
+            <div class="modal-content">
+                <h2>Missões</h2>
+                <div id="missions-list"></div>
+                <button id="ai-mission-button" class="btn btn-gemini" style="margin-top: 1rem; font-size: 1.2rem;">✨ Gerar Missão IA</button>
+                <button id="close-missions-button" class="btn" style="margin-top: 1rem;">Fechar</button>
+            </div>
+        </div>
+        
+        <!-- Modal Dica do Sensei -->
+        <div id="sensei-tip-modal" class="screen modal hidden">
+             <div class="modal-content">
+                <h2>Dica do Sensei</h2>
+                <p id="sensei-tip-text">...</p>
+                <button id="close-sensei-tip-button" class="btn">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/assets/js/script.js"></script>
+</body>
+</html>

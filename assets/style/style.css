@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Yuji+Syuku&display=swap');
+
+:root {
+    --bg-color: #2c3e50;
+    --surface-color: #34495e;
+    --primary-color: #e74c3c;
+    --secondary-color: #f1c40f;
+    --text-color: #ecf0f1;
+    --shadow-color: rgba(0, 0, 0, 0.4);
+    --font-main: 'Yuji Syuku', serif;
+    --gemini-glow: 0 0 15px rgba(138, 92, 245, 0.8);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--font-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: var(--bg-color);
+    color: var(--text-color);
+    overflow: hidden;
+}
+
+#game-wrapper {
+    width: 100%; max-width: 600px; height: 100vh; max-height: 800px;
+    background: var(--surface-color);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px var(--shadow-color);
+    display: flex; flex-direction: column;
+    overflow: hidden; position: relative;
+}
+
+.screen {
+    width: 100%; height: 100%;
+    position: absolute; top: 0; left: 0;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    display: flex; flex-direction: column;
+    opacity: 1; transform: scale(1);
+}
+
+.screen.hidden { opacity: 0; pointer-events: none; transform: scale(1.1); }
+
+/* --- Tela Inicial --- */
+#home-screen {
+    justify-content: center; align-items: center; text-align: center; padding: 2rem;
+    background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 1)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path fill="%2334495e" d="M12.5 0L0 12.5V100h100V0H12.5zM87.5 12.5L12.5 87.5V12.5h75z"/></svg>');
+}
+
+#title-container { position: relative; padding: 1rem 2rem; margin-bottom: 1rem; }
+#title-panel { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 110%; height: 100%; background: #6B4F39; border: 4px solid #4A3321; border-radius: 10px; box-shadow: inset 0 0 10px rgba(0,0,0,0.5); z-index: -1; }
+#game-title { font-size: 3.5rem; color: var(--text-color); text-shadow: 2px 2px 5px #4A3321; }
+#dojo-name { font-size: 1.2rem; color: var(--secondary-color); cursor: pointer; }
+#player-profile { margin: 1.5rem 0; width: 100%; }
+#player-level { font-size: 1.5rem; margin-bottom: 0.5rem; }
+#xp-bar-container { width: 80%; height: 20px; background: #2c3e50; border-radius: 10px; margin: 0 auto; overflow: hidden; }
+#xp-bar { width: 0%; height: 100%; background: var(--secondary-color); border-radius: 10px; transition: width 0.5s ease; }
+#player-coins { font-size: 1.2rem; margin-top: 1rem; }
+.home-buttons { margin-top: 1.5rem; display: flex; flex-direction: column; align-items: center; width: 100%; }
+
+.btn {
+    font-family: var(--font-main); font-size: 1.5rem; padding: 0.8rem 1rem; margin: 0.5rem;
+    border: none; border-radius: 15px; cursor: pointer; transition: all 0.2s ease;
+    background: var(--primary-color); color: var(--text-color); text-shadow: 1px 1px 2px var(--shadow-color);
+    width: 80%; display: flex; justify-content: center; align-items: center;
+    border-bottom: 5px solid #a43729;
+}
+.btn:active { transform: translateY(3px); border-bottom-width: 2px; }
+.btn-secondary { background: #7f8c8d; border-bottom-color: #5d6869; }
+.btn-gemini { background: #8a5cf6; border-bottom-color: #6d44c2; box-shadow: var(--gemini-glow); }
+.btn:disabled { background: #555; cursor: not-allowed; border-bottom-color: #333; }
+.btn-icon { margin-right: 10px; font-size: 1.2em; }
+
+/* --- Telas de Conteúdo --- */
+.content-screen { padding: 2rem; overflow-y: auto; height: 100%;}
+.content-screen h2 { text-align: center; font-size: 2.5rem; margin-bottom: 1.5rem; color: var(--primary-color); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 1rem; }
+
+.shop-item { background: #2c3e50; padding: 1rem; border-radius: 10px; text-align: center; cursor: pointer; border: 3px solid transparent; transition: all 0.2s ease; }
+.shop-item:hover { transform: scale(1.05); }
+.shop-item.owned { border-color: var(--secondary-color); }
+.shop-item.equipped { border-color: var(--primary-color); box-shadow: 0 0 10px var(--primary-color); }
+.shop-item-preview { width: 100%; height: 80px; border-radius: 5px; margin-bottom: 0.5rem; background-size: cover; }
+.shop-item-price { font-size: 1.2rem; color: var(--secondary-color); }
+
+.level-card { background: #2c3e50; padding: 1.5rem 1rem; border-radius: 10px; text-align: center; cursor: pointer; border: 3px solid var(--secondary-color); transition: transform 0.2s ease; }
+.level-card.locked { background: #555; cursor: not-allowed; border-color: #777; }
+.level-card:not(.locked):hover { transform: scale(1.05); background: #455a64; }
+.level-card.boss-level { border-color: var(--primary-color); }
+.level-number { font-size: 2rem; }
+.level-goal-text { font-size: 0.9rem; }
+
+/* --- Jogo --- */
+#game-screen { background: transparent; }
+#game-header { display: flex; justify-content: space-between; padding: 1rem 1.5rem; background: rgba(0, 0, 0, 0.2); z-index: 10; font-size: 1.5rem; position: relative; align-items: center; }
+#level-goal { font-size: 1rem; }
+#game-area { flex-grow: 1; position: relative; cursor: crosshair; }
+#game-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+#boss-hp-bar-container { display: none; position: absolute; bottom: 20px; left: 10%; width: 80%; height: 25px; background: rgba(0,0,0,0.5); border-radius: 15px; border: 2px solid var(--text-color); z-index: 11; }
+#boss-hp-bar { width: 100%; height: 100%; background: var(--primary-color); border-radius: 12px; transition: width 0.3s ease; }
+
+/* --- Modais --- */
+.modal { justify-content: center; align-items: center; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(5px); z-index: 100; }
+.modal-content { width: 90%; max-width: 500px; background: var(--surface-color); padding: 2rem; border-radius: 15px; border: 2px solid var(--primary-color); text-align: center; }
+.modal-content h2 { font-size: 2rem; margin-bottom: 1.5rem; color: var(--primary-color); }
+.mission { margin-bottom: 1rem; }
+.mission-title { font-size: 1.2rem; }
+.mission-progress-bar-container { width: 100%; height: 15px; background: #2c3e50; border-radius: 10px; margin-top: 0.5rem; }
+.mission-progress-bar { width: 0%; height: 100%; background: var(--secondary-color); border-radius: 10px; transition: width 0.3s ease; }
+.mission.completed .mission-title { text-decoration: line-through; color: #7f8c8d; }
+#sensei-tip-text { font-size: 1.3rem; margin-bottom: 2rem; min-height: 50px; }
